@@ -190,6 +190,11 @@
     },
     {
       "action": "skill",
+      "resource": "jira-ticket",
+      "effect": "allow",
+    },
+    {
+      "action": "skill",
       "resource": "principle-*",
       "effect": "allow",
     },
@@ -439,6 +444,21 @@
         {
           "action": "shell",
           "resource": "tofu fmt *",
+          "effect": "allow",
+        },
+        {
+          "action": "shell",
+          "resource": "acli jira auth status",
+          "effect": "allow",
+        },
+        {
+          "action": "shell",
+          "resource": "acli jira project list",
+          "effect": "allow",
+        },
+        {
+          "action": "shell",
+          "resource": "acli jira workitem view *",
           "effect": "allow",
         },
         {
@@ -799,6 +819,21 @@
         {
           "action": "shell",
           "resource": "tofu fmt *",
+          "effect": "allow",
+        },
+        {
+          "action": "shell",
+          "resource": "acli jira auth status",
+          "effect": "allow",
+        },
+        {
+          "action": "shell",
+          "resource": "acli jira project list",
+          "effect": "allow",
+        },
+        {
+          "action": "shell",
+          "resource": "acli jira workitem view *",
           "effect": "allow",
         },
         {
