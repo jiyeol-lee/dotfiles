@@ -50,17 +50,17 @@ alias oc='opencode --auto'
 
 # Workmux
 ### WorkMux
-alias wm='cli workmux'
+alias wm='workmux'
 ### WorkMux Add
-alias wma='cli workmux add'
+alias wma='workmux add'
 ### WorkMux Merge
-alias wmm='cli workmux merge'
+alias wmm='workmux merge'
 ### WorkMux Remove
-alias wmr='cli workmux remove'
+alias wmr='workmux remove'
 ### WorkMux Open
-alias wmo='cli workmux open'
+alias wmo='workmux open'
 ### WorkMux Close
-alias wmc='cli workmux close'
+alias wmc='workmux close'
 ### WorkMux Sandbox
 alias wmsb='cli workmux sandbox build --no-cache'
 ### WorkMux Sandbox Run
