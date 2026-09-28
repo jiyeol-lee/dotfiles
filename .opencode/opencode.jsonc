@@ -115,6 +115,11 @@
     },
     {
       "action": "external_directory",
+      "resource": "~/vaults/vwork2/**",
+      "effect": "allow",
+    },
+    {
+      "action": "external_directory",
       "resource": "~/dotfiles/.opencode/**",
       "effect": "allow",
     },
@@ -213,6 +218,15 @@
   "references": {
     "opencode-settings": {
       "path": "~/dotfiles/.opencode",
+    },
+    "vault": {
+      "path": "~/vaults/vwork2",
+    },
+    "api-service": {
+      "path": "~/dev/service-mida",
+    },
+    "web": {
+      "path": "~/dev/web-mida",
     },
   },
   "mcp": {
