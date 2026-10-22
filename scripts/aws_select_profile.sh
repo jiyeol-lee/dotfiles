@@ -45,3 +45,4 @@ fi
 
 echo "Selected profile: $selected"
 export AWS_PROFILE="$selected"
+export AWS_DEFAULT_PROFILE="$selected"
