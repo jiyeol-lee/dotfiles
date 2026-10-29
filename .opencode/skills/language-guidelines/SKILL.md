@@ -15,3 +15,5 @@ Before writing, reviewing, or refactoring code, read the reference for each lang
 
 1. [Terraform](./references/terraform.md)
 2. [Go](./references/go.md)
+3. [AI chat](./references/ai-chat.md): AI chat tools, supervisor orchestration, and agent evaluations.
+4. [Python](./references/python.md): Python code, including tests, Django, and Django REST Framework views and serializers.
