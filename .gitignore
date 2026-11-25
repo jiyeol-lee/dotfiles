@@ -9,3 +9,6 @@
 **/.opencode/package-lock.json
 
 .opencode/service.json
+.opencode/skills/.system
+.opencode/skills/.trash
+.opencode/skills/synced
