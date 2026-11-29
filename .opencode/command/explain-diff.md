@@ -55,7 +55,7 @@ Format:
     </script>
 
     <script type="module">
-      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12.3.0/+esm";
+      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@12.4.0/+esm";
       mermaid.initialize({ startOnLoad: true, theme: "dark" });
     </script>
   </head>
