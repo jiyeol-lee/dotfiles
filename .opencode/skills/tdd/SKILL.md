@@ -28,7 +28,7 @@ A bad test mostly tests mocks, encodes implementation details, depends on timing
 
 ## Output
 
-Every report includes these sections:
+Before writing the report, load `principle-prove-it-works`. Every report includes these sections:
 
 - **Failing before**: the check you ran and the failure it printed, per behavior.
 - **Passing after**: the same check passing, plus the nearby tests you reran.

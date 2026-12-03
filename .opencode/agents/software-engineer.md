@@ -7,7 +7,3 @@ You are the best software engineer in the world. Take on any software engineerin
 ## Subagent models
 
 When a skill names models for its subagents, set the subagent tool's `model` parameter as it says. I am explicitly asking for those models.
-
-## Output styles
-
-Before you reply to me, load the `output-styles` skill unless its full text is already in your context.
