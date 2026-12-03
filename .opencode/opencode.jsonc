@@ -208,6 +208,11 @@
       "resource": "codebase-walkthrough",
       "effect": "allow",
     },
+    {
+      "action": "skill",
+      "resource": "work-report",
+      "effect": "allow",
+    },
   ],
   "instructions": ["AGENTS.md"],
   "references": {
