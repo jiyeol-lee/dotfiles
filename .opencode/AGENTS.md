@@ -22,7 +22,8 @@ Files that must survive a restart, such as decision logs, go under `$XDG_DATA_HO
 
 ## Skills
 
-- Load a skill at the moment its description names, as many times as a session needs it. A session can drift from one kind of work to another; load what the current moment needs.
+- When a skill's description says to use it, load it. The description decides, not your judgment of whether the skill would help. A small codebase, a small change, or already following its rule is never a reason to skip it.
+- Load a skill once. While its text is in your context, do not load it again. A session can drift from one kind of work to another, so a description can start to match partway through.
 - `principle-*` skills say how to make one kind of decision. They never grant or take away authority. Authority to push, open a PR, or fix something outside the task comes only from the user's request and this file. A workflow skill, such as `autopilot`, states what a matching request authorizes.
 - When a `principle-*` skill conflicts with a more specific instruction for the task, repository, or file, follow the more specific instruction.
 - When a skill's instruction is wrong, missing, or contradicts another, say so and stop. Do not silently work around it.

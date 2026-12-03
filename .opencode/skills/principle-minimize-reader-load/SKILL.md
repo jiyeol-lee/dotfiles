@@ -9,7 +9,7 @@ description: Reduces the layers a reader traces and the hidden or mutable state 
 
 - Collapse layers that only forward: wrappers with one caller, adapters with no second implementation, and pass-through methods. Inline them.
 - Shrink the scope of state: returns over mutations, locals over fields, fields over package state, and package state over globals. Derive a value instead of keeping two copies in sync.
-- State an invariant once, at the boundary, not in every consumer.
+- State an invariant once, where it is established, not in every consumer.
 
 The test: can a new reader answer "where does X come from?" and "what can change X?" in under 30 seconds? If not, cut layers or cut state.
 
