@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  id-token: write
 
 concurrency:
   group: update-web-dependencies
@@ -22,6 +23,20 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Sign in to OpenCode
+        env:
+          AUDIENCE: https://opencode.ai/console
+        run: |
+          oidc=$(curl -sSf --oauth2-bearer "$ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$AUDIENCE" | jq -r .value)
+          token=$(curl -sSf https://opencode.ai/console/auth/oauth/token \
+            -d grant_type=urn:ietf:params:oauth:grant-type:token-exchange \
+            -d subject_token_type=urn:ietf:params:oauth:token-type:jwt \
+            -d client_id=sk_22fbb84b-1629-4b5c-8d47-3c1ee79257dc \
+            -d subject_token="$oidc" | jq -r .access_token)
+          echo "::add-mask::$token"
+          echo "OPENCODE_API_KEY=$token" >> "$GITHUB_ENV"
+
       - name: Install OpenCode
         run: |
           curl -fsSL https://opencode.ai/v2/install | bash
@@ -29,7 +44,6 @@ jobs:
 
       - name: Update dependency references
         env:
-          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
           OPENCODE_CONFIG_CONTENT: >-
             {"share":"disabled","agent":{"software-engineer":{"permission":{"bash":"deny","write":{"*":"deny",".opencode/command/explain-diff.md":"allow"},"edit":{"*":"deny",".opencode/command/explain-diff.md":"allow"},"patch":{"*":"deny",".opencode/command/explain-diff.md":"allow"},"question":"deny","task":"deny","webfetch":"allow"}}}}
           UPDATE_PROMPT: |-
