@@ -101,19 +101,9 @@ if _pass_value="$(pass show google/oauth/client_secret 2>/dev/null)"; then
   export GOOGLE_CLIENT_SECRET
 fi
 
-if _pass_value="$(pass show opencode/api_key 2>/dev/null)"; then
-  OPENCODE_API_KEY="${_pass_value%%$'\n'*}"
-  export OPENCODE_API_KEY
-fi
-
 if _pass_value="$(pass show exa/api_key 2>/dev/null)"; then
   EXA_API_KEY="${_pass_value%%$'\n'*}"
   export EXA_API_KEY
-fi
-
-if _pass_value="$(pass show opencode/server_password 2>/dev/null)"; then
-  EXA_API_KEY="${_pass_value%%$'\n'*}"
-  export OPENCODE_PASSWORD
 fi
 
 if _pass_value="$(pass show openai/stt_api_key 2>/dev/null)"; then
