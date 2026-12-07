@@ -170,6 +170,11 @@
     },
     {
       "action": "skill",
+      "resource": "review-reply",
+      "effect": "allow",
+    },
+    {
+      "action": "skill",
       "resource": "hillclimb",
       "effect": "allow",
     },
