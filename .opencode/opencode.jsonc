@@ -223,6 +223,11 @@
       "resource": "work-report",
       "effect": "allow",
     },
+    {
+      "action": "skill",
+      "resource": "dependabot-pr-merge",
+      "effect": "allow",
+    },
   ],
   "instructions": ["AGENTS.md"],
   "references": {
