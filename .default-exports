@@ -106,10 +106,10 @@ if _pass_value="$(pass show exa/api_key 2>/dev/null)"; then
   export EXA_API_KEY
 fi
 
-if _pass_value="$(pass show openai/stt_api_key 2>/dev/null)"; then
-  OPENAI_API_KEY="${_pass_value%%$'\n'*}"
-  export OPENAI_API_KEY
-fi
+# if _pass_value="$(pass show openai/stt_api_key 2>/dev/null)"; then
+#   OPENAI_API_KEY="${_pass_value%%$'\n'*}"
+#   export OPENAI_API_KEY
+# fi
 
 unset _pass_value
 
