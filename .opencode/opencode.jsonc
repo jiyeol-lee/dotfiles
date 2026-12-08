@@ -180,11 +180,6 @@
     },
     {
       "action": "skill",
-      "resource": "autonomous-run",
-      "effect": "allow",
-    },
-    {
-      "action": "skill",
       "resource": "hillclimb",
       "effect": "allow",
     },
