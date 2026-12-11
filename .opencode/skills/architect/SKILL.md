@@ -15,7 +15,7 @@ Sketch the shape before the code, so a wrong shape is cheap to throw away.
 4. **Compare and pick.** Prefer the design that hides more behind a smaller public interface, makes illegal states unrepresentable, and stays correct for a contributor who sees one file and copies the nearest example. Graft the best part of a losing design into the winner by hand.
 5. **Sketch the winner**: types, signatures, module layout, and `not implemented` bodies or pseudocode. No logic yet.
 6. **Implement against the sketch**, unless the user said not to change anything yet. The sketch is the contract. When the code needs to deviate, decide whether the sketch, the requirement, or the implementation is wrong, and say so.
-7. **Scrap the sketch when the pattern says so.** The signs are the same workaround appearing twice, unrelated edge cases each needing a special branch, types needing casts or `any`, or callers needing to know internals. Redesign as if the new constraints had been known from the start (`principle-redesign-from-first-principles`), make the new sketch smaller than the old one, and return to step 3.
+7. **Scrap the sketch when the pattern says so.** The signs are the same workaround appearing twice, unrelated edge cases each needing a special branch, types needing casts or `any`, or callers needing to know internals. Redesign as if the new constraints had been known from the start, make the new sketch smaller than the old one, and return to step 3.
 
 ## Output
 

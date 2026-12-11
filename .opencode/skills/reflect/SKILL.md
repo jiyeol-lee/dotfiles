@@ -1,8 +1,13 @@
 ---
-description: Mine this session for durable lessons and route each to a concrete edit on an existing skill or AGENTS.md.
+name: reflect
+description: Mines the current session for durable lessons and proposes each as a concrete edit on an existing skill or AGENTS.md, applying only the edits the user approves. Not for a skill edit the user has already specified. Use when the user asks to reflect on the session, such as "reflect", "reflect on this session", or "what should we learn from this session".
 ---
 
-Find lessons in this session that should change how agents work next time, and propose edits for them. Stop early and say so when the session was trivial or every skill was followed correctly. A one-off is not a lesson.
+# Reflect
+
+Find lessons in this session that should change how agents work next time, and propose edits for them. The request authorizes exporting the transcript and delegating read-only reviews. It does not authorize any edit: apply only the edits the user approves. Stop early and say so when the session was trivial or every skill was followed correctly. A one-off is not a lesson.
+
+## Steps
 
 1. **Export the transcript.** Run these two commands as written. The shell fills in `$OPENCODE_SESSION_ID` with this session's ID:
    - `mkdir -p "/tmp/agentic-coding-tool/reflect-$OPENCODE_SESSION_ID"`

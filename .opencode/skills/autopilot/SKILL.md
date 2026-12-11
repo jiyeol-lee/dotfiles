@@ -12,7 +12,7 @@ Always pause for merging, deploying, deleting data, messaging people, and force-
 ## Steps
 
 1. **Ticket.** Create or link a ticket only when the user asks for tracking or the repository's instructions require one, in the tracker they name, assigned to the user. If tracking is asked for without a tracker, ask which one now, before going autonomous.
-2. **Settle the unknowns.** List what is not yet known. Ask every question only the user can decide in one batch now, with the `grill-me` skill. Settle the rest by experiment, riskiest unknown first.
+2. **Settle the unknowns.** List what is not yet known. Ask every question only the user can decide in one batch now. Settle the rest by experiment, riskiest unknown first.
 3. **Plan.** Write the goal, the success criteria, and units that each end in a check. For a queue, list each task and mark which ones build on another task's change. Split a task that mixes kinds so structure-only changes land first, in their own PR. For work that spans repositories, load the `technical-design` skill.
 4. **Open the decision log** with the `show-me-your-work` skill when the user is away or the run is long.
 5. **Branch.** Each task gets its own branch off the default branch. A task that builds on another branches off that task's branch. Independent tasks can run in parallel, one delegated owner each in its own worktree from command #1 of the `worktree` skill. A dependent task uses command #2 with `--base <parent-branch>`.
