@@ -33,7 +33,7 @@ Files that must survive a restart, such as decision logs, go under `$XDG_DATA_HO
 These models are available for subagents:
 
 - `claude-agent/opus`
-- `openai/gpt-6.2-sol`
+- `openai/gpt-6.3-astra`
 
 Use one of them for a subagent only when the user or a skill asks for a specific model or for a model other than your own.
 
