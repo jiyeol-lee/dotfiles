@@ -1,6 +1,10 @@
 ---
 name: orchestrate
-description: Gives the default rules for choosing, briefing, and checking subagents. Use before spawning any subagent, and when deciding whether to delegate at all.
+metadata:
+  user-invocable: true
+  agent-invocable: true
+  workflow-invocable: true
+description: Guides delegation, worker selection, task briefs and independent checks of delegated results.
 ---
 
 # Orchestrate

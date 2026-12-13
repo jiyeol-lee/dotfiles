@@ -138,12 +138,7 @@
     },
     {
       "action": "skill",
-      "resource": "architect",
-      "effect": "allow",
-    },
-    {
-      "action": "skill",
-      "resource": "tdd",
+      "resource": "in-your-own-words",
       "effect": "allow",
     },
     {
@@ -164,11 +159,6 @@
     {
       "action": "skill",
       "resource": "worktree",
-      "effect": "allow",
-    },
-    {
-      "action": "skill",
-      "resource": "swarm",
       "effect": "allow",
     },
     {

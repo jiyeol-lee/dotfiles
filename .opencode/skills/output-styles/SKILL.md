@@ -1,6 +1,10 @@
 ---
 name: output-styles
-description: Sets the style of conversational replies to the user, such as explanations, progress updates, and reports. Not for code, documentation, delegation prompts, or a subagent's report back to the agent that spawned it. Use before writing a reply to the user.
+metadata:
+  user-invocable: true
+  agent-invocable: true
+  workflow-invocable: false
+description: Sets the style of conversational replies, explanations, progress updates and reports to the user.
 ---
 
 # Output styles

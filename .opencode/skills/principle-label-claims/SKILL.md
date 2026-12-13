@@ -1,6 +1,10 @@
 ---
 name: principle-label-claims
-description: Labels every claim by how it is known: measured, sourced, inferred, or guess. Use when writing any reply, report, review, PR description, or draft message to the user that states a fact about code, a repository, a library, a document, a person's intent, or how often something happens.
+metadata:
+  user-invocable: true
+  agent-invocable: true
+  workflow-invocable: false
+description: Distinguishes measurements, attributed facts, inferences and guesses in factual claims.
 ---
 
 # Label claims

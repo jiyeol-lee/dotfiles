@@ -1,6 +1,10 @@
 ---
 name: principle-experiment-before-asking
-description: Settles a question by running something instead of asking the user or debating tradeoffs. Use when the user asks which of two designs or approaches to pick, such as "should X do A or B?" or "which would you choose?", when about to ask the user which approach to take, and when choosing between designs whose difference a run would show.
+metadata:
+  user-invocable: true
+  agent-invocable: true
+  workflow-invocable: false
+description: Resolves uncertainty independently by inspecting available resources and testing assumptions with small experiments, avoiding unnecessary questions for the user.
 ---
 
 # Experiment before asking

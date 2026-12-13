@@ -1,26 +1,17 @@
 ---
 name: principle-goal-driven-execution
-description: Defines success criteria that can pass or fail, and loops until they are verified. Use when starting multi-step work, and when a request has more than one reading.
+metadata:
+  user-invocable: true
+  agent-invocable: true
+  workflow-invocable: false
+description: Defines testable success criteria, makes alternative interpretations explicit and checks progress against the goal.
 ---
 
 # Goal-driven execution
 
-**Define success criteria. Loop until verified.**
+**Define the outcome before choosing the solution.**
 
-- In your first message on a task, restate the user's goal, the problem behind it, and the smallest change you expect. Do not wait for confirmation. If the evidence rules out the change the user asked for, show it and stop.
-- If multiple interpretations exist, present them. Do not pick silently.
-- Build the check before the change, and record its result on the current code, so done reads as the old value against the new one.
-
-Transform tasks into verifiable goals:
-
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
-
-For multi-step tasks, state a brief plan:
-
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
+- State the user's goal, constraints and what would count as success or failure. Separate the requested outcome from any proposed implementation.
+- Surface materially different readings. Resolve factual questions from available evidence. Ask only about decisions that require the user.
+- For multi-step work, pair each step with a concrete check. Record the starting state when the goal requires a comparison.
+- Compare progress with the goal. If evidence rules out the proposed solution, explain why. Do not silently change the target or exceed the authorized scope.

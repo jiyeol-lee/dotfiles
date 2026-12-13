@@ -1,11 +1,16 @@
 ---
 name: reflect
-description: Mines the current session for durable lessons and proposes each as a concrete edit on an existing skill or AGENTS.md, applying only the edits the user approves. Not for a skill edit the user has already specified. Use when the user asks to reflect on the session, such as "reflect", "reflect on this session", or "what should we learn from this session".
+disable-model-invocation: true
+metadata:
+  user-invocable: true
+  agent-invocable: false
+  workflow-invocable: false
+description: Identifies recurring failure modes in a session and proposes durable ways to prevent them, subject to user approval.
 ---
 
 # Reflect
 
-Find lessons in this session that should change how agents work next time, and propose edits for them. The request authorizes exporting the transcript and delegating read-only reviews. It does not authorize any edit: apply only the edits the user approves. Stop early and say so when the session was trivial or every skill was followed correctly. A one-off is not a lesson.
+Find recurring failure modes and propose the strongest practical prevention. Manual user selection authorizes exporting this session and delegating read-only reviews, not making edits. Stop early if there is no durable lesson. Following every skill does not rule out a flaw in the system.
 
 ## Steps
 
@@ -16,18 +21,22 @@ Find lessons in this session that should change how agents work next time, and p
    - Corrections: where the user corrected the agent, rejected work, or repeated an instruction.
    - Tooling: commands that failed, permissions that blocked, and tools used the wrong way or the slow way.
    - Missed triggers: a skill that should have loaded and did not, one that loaded when it should not have, or a skill step that was skipped or missing.
-   - Divergent: approaches nobody raised that would have worked better, such as a skill, skill step, check, or tool that would have saved time or caught a mistake earlier.
-     Each finding quotes the transcript as evidence and names the lesson, the target file, and the proposed edit.
-3. **Synthesize.** Merge and dedupe the findings. Check each against the current skills, and drop any that a skill already covers and the agent simply did not follow. Sort the rest into Accepted, Rejected, and Backlog.
-4. **Prefer structure.** If a lint rule, type, test, permission rule, or script would enforce a lesson more reliably than prose, move it to Backlog and name that enforcement.
-5. **Route each accepted lesson** to the kind and file that the `authoring-skills` skill picks. A skill that missed or misfired its trigger gets its `description` tightened. A reply-style lesson goes to the `output-styles` skill.
-6. **Present and wait.** Show every Accepted edit as before and after, with its target file. Apply only the edits the user approves.
-7. **Apply every approved edit with the `authoring-skills` skill**, whatever its size.
+   - Structure: ownership, interfaces, stale examples or duplicate paths that made the mistake easy.
+
+   Ask each reviewer to quote the evidence, identify the cause and propose a way to prevent recurrence. What would fail if the next agent repeated the mistake?
+3. **Synthesize.** Merge findings with the same cause. Check the affected artifacts. If an agent ignored an existing rule, do not repeat the rule or dismiss the incident. Look for a stronger safeguard.
+4. **Choose prevention in this order.** Explain why an earlier option is insufficient before relying on a later one. A structural fix belongs in Accepted when justified, not automatically in Backlog.
+   1. **Eliminate the mistake by design.** Give each piece of state one owner and each task one supported path. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Retire obsolete paths and dead examples that agents might copy, respecting compatibility and scope.
+   2. **Enforce the invariant.** Use types that cannot represent the bad state. If incorrect code still compiles, propose a lint or CI check with an error naming the correct file, type or function. For widespread existing violations, reject only newly introduced ones.
+   3. **Test observable behavior.** Show the test fails when the behavior breaks and passes when only internals change. Repair or replace misleading tests. Remove redundant tests only if meaningful coverage remains.
+   4. **Reserve prose for judgment.** Documentation and agent rules are last because skipping them causes no automatic failure. For a genuine judgment call, put timing in `AGENTS.md`, initiation in metadata, purpose in `description` and procedure in the body.
+5. **Present and wait.** Show the evidence, target, before and after, and verification for each proposed change. Do not edit without approval.
+6. **Apply only approved changes.** Use `authoring-skills` for skill, principle, language-guideline or routing edits. For code, tests or enforcement changes, follow the appropriate engineering rules. Verify the result against the original failure mode.
 
 ## Output
 
 Every report includes these sections:
 
-- **Accepted**: each edit with its target file, the before and after text, and the transcript evidence.
+- **Accepted**: proposed changes with evidence, prevention level, target, before and after, and how to verify them. Accepted does not mean authorized.
 - **Rejected**: each dropped finding with its reason.
-- **Backlog**: each lesson better enforced by structure, with the enforcement named.
+- **Backlog**: deferred work, what blocks it and what would unblock it.

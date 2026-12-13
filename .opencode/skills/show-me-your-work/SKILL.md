@@ -1,6 +1,11 @@
 ---
 name: show-me-your-work
-description: Keeps a decision log, one TSV row per decision with its evidence, and gets it reviewed by another model before hand-back. Use when a workflow skill's step names it.
+disable-model-invocation: true
+metadata:
+  user-invocable: true
+  agent-invocable: false
+  workflow-invocable: true
+description: Records decisions and their evidence in a TSV log and obtains an independent review from another model.
 ---
 
 # Show me your work

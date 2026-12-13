@@ -1,6 +1,10 @@
 ---
 name: language-guidelines
-description: Gives the default conventions for each language or tool, such as Go and Terraform. Use when writing, reviewing, or refactoring code.
+metadata:
+  user-invocable: true
+  agent-invocable: true
+  workflow-invocable: true
+description: Provides coding conventions for individual languages and tools, including Go and Terraform.
 ---
 
 # Language guidelines

@@ -1,6 +1,10 @@
 ---
 name: worktree
-description: Creates, lists, and removes git worktrees through a script that picks their location and copies the .env files a fresh checkout lacks. Not for scratch files that do not need the repository. Use when work needs its own checkout of the current repository, such as parallel delegates that build or test, adversaries or verifiers that must not touch the user's checkout, or a sketch that needs the repository, and when listing or removing worktrees.
+metadata:
+  user-invocable: true
+  agent-invocable: true
+  workflow-invocable: true
+description: Manages isolated Git worktrees and copies the environment files a fresh checkout lacks.
 ---
 
 # Worktree

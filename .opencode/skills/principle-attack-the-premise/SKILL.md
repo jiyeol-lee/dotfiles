@@ -1,6 +1,10 @@
 ---
 name: principle-attack-the-premise
-description: Tests the shared assumption behind failed fixes before trying another fix. Use when two or more fixes that share one assumption have failed the same check.
+metadata:
+  user-invocable: true
+  agent-invocable: true
+  workflow-invocable: false
+description: Identifies the assumption shared by failed fixes and tests it against an observation that could disprove it.
 ---
 
 # Attack the premise

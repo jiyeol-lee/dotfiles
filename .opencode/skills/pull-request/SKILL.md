@@ -1,6 +1,10 @@
 ---
 name: pull-request
-description: Opens or updates a draft pull request whose description explains the change by behavior. Use when a change is ready to ship as a PR, such as "open a PR", "create a pull request", or "update the PR", and when another skill's step names it.
+metadata:
+  user-invocable: true
+  agent-invocable: true
+  workflow-invocable: true
+description: Opens or updates a draft pull request explaining the behavior change, its motivation and its verification.
 ---
 
 # Pull request

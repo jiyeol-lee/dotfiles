@@ -1,6 +1,10 @@
 ---
 name: arena
-description: Builds one artifact several ways in parallel, picks the strongest as the base, and ports a few ideas from the others into it. Not for checking many independent pieces or picking a winner by a fixed rule. Use when one attempt at a non-trivial artifact would lock in the wrong shape, such as "arena this" or "try a few versions and take the best".
+metadata:
+  user-invocable: true
+  agent-invocable: false
+  workflow-invocable: false
+description: Builds parallel versions of one artifact, selects the strongest base and incorporates useful ideas from the others.
 ---
 
 # Arena

@@ -1,6 +1,10 @@
 ---
 name: documentation-writing
-description: Sets the writing style for Markdown documentation, putting what matters first and moving detail out of the way. Use when writing or reviewing Markdown documentation.
+metadata:
+  user-invocable: true
+  agent-invocable: true
+  workflow-invocable: true
+description: Guides Markdown documentation style, putting essential information first and secondary detail where readers can find it.
 ---
 
 # Markdown documentation writing style

@@ -1,6 +1,10 @@
 ---
 name: principle-tests
-description: Keeps tests that check behavior callers can observe, and drops tests that only pin the implementation. Use when writing, changing, keeping, or deleting a test, and before restructuring code whose behavior must not change.
+metadata:
+  user-invocable: true
+  agent-invocable: true
+  workflow-invocable: false
+description: Tests observable behavior and protects existing contracts without tying assertions to implementation details.
 ---
 
 # Tests

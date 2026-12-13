@@ -1,6 +1,10 @@
 ---
 name: hillclimb
-description: Improves one measured metric toward a target through repeated attempts, keeping only changes that move the number. Not for one known slowdown with a clear fix. Use when the user names a metric to push, such as "make startup 2x faster", "cut p95 under 50ms", or "reduce bundle size as far as it goes".
+metadata:
+  user-invocable: true
+  agent-invocable: false
+  workflow-invocable: false
+description: Improves a measured metric through repeated experiments and keeps only verified gains that preserve correctness.
 ---
 
 # Hillclimb
@@ -13,7 +17,7 @@ You own the metric and the experiment's integrity. Supervise and review, and del
 2. **Build the harness, prove it, freeze it.** Confirm it separates the target case from easier cases, and make it print its error count and a count of the work done. Once frozen, one repeatable command emits the metric as a median of several runs. Record the baseline and a run of the regression tests before any change.
 3. **Open the decision log** with the `show-me-your-work` skill, one row per attempt in its measured-loop format. Read the log before each attempt.
 4. **Ground each hypothesis** in a specific mechanism, such as "defer X off the startup path because it blocks the first request", not "try caching something". For a performance metric, profile the baseline before choosing hypotheses.
-5. **Loop, one hypothesis per attempt.** Race independent hypotheses with the `swarm` skill, selecting `best-of` on the metric, each worker in its own worktree from command #1 of the `worktree` skill. For each attempt:
+5. **Loop, one hypothesis per attempt.** Use `orchestrate` to delegate independent hypotheses in separate worktrees from command #1 of the `worktree` skill. Select the best correct result on the frozen metric. For each attempt:
    1. **Make the change.** Delegate it with a tight scope, and review its diff.
    2. **Measure it** with the frozen harness, and run the regression tests.
    3. **Keep or revert.** A kept change moves the metric past the noise with no test result worse than the baseline, and gets its own commit. Revert everything else in full, including an inconclusive result.

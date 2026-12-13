@@ -1,6 +1,10 @@
 ---
 name: principle-simplicity-first
-description: Prefers the simplest implementation that meets the requirements, with nothing speculative. Use when sizing a change, choosing an approach, or tempted to add a feature, abstraction, option, layer, or error handling beyond what was asked.
+metadata:
+  user-invocable: true
+  agent-invocable: true
+  workflow-invocable: false
+description: Chooses the simplest coherent solution that meets the requirements without speculative features or abstractions.
 ---
 
 # Simplicity first
@@ -9,7 +13,7 @@ _**Prefer the simplest implementation that satisfies the requirements. Nothing s
 
 - If a simpler approach exists, say so. Push back when warranted.
 - No features beyond what was asked.
-- No abstractions for single-use code.
-- No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
+- Avoid speculative abstractions. A boundary that enforces ownership or prevents invalid states has a concrete purpose even with one caller.
+- Don't add defensive handling for states the design makes impossible. If such a state occurs, investigate which invariant has been violated.
+- Prefer less complexity across the affected system, not a smaller diff that leaves two competing ways to do the same thing.
 - Preserve required behavior, validation, and error handling.

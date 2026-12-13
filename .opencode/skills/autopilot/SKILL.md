@@ -1,6 +1,10 @@
 ---
 name: autopilot
-description: Carries one task or a queue of tasks from plan to opened draft pull requests without stopping, settling open questions by experiment and writing the plan first when none exists. Use when the user wants work shipped end to end, such as "autopilot this", "take it to a PR", or "build these and open PRs".
+metadata:
+  user-invocable: true
+  agent-invocable: false
+  workflow-invocable: false
+description: Plans and implements one task or a queue of tasks through independently verified draft pull requests.
 ---
 
 # Autopilot
@@ -18,7 +22,7 @@ Always pause for merging, deploying, deleting data, messaging people, and force-
 5. **Branch.** Each task gets its own branch off the default branch. A task that builds on another branches off that task's branch. Independent tasks can run in parallel, one delegated owner each in its own worktree from command #1 of the `worktree` skill. A dependent task uses command #2 with `--base <parent-branch>`.
 6. **Build** each unit, and commit it before starting the next.
 7. **Open each draft PR** with the `pull-request` skill. A dependent PR names its parent's branch as its base.
-8. **Verify each PR at its head** with a coverage pass of the `swarm` skill, one worker per PR. Each worker runs on a delegation model that did not write the PR, checks out its head in a worktree named `verify-<pr>` from command #3 of the `worktree` skill with `--base <head-sha>`, and exercises the changed behavior on the real surface. CI green is an input, not a verdict. Fix every `ISSUES` result and verify the new head again.
+8. **Verify each PR at its head.** Use `orchestrate` to assign one independent verifier per PR. Each worker runs on a delegation model that did not write the PR, checks out its head in a worktree named `verify-<pr>` from command #3 of the `worktree` skill with `--base <head-sha>`, and exercises the changed behavior on the real surface. Require `PASS`, `ISSUES` or `BLOCKED` with evidence. CI green is an input, not a verdict. Fix every `ISSUES` result and verify the new head again.
 9. **Restack on change.** When a lower PR gets a new head, rebase the PRs above it onto it and push each with `git push --force-with-lease`. A PR whose `git patch-id` the restack leaves unchanged keeps its verdict.
 10. **Stop at verified draft PRs.** Do not merge. After the handoff, push nothing without the user's go.
 

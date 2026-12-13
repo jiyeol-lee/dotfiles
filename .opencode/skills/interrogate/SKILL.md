@@ -1,6 +1,10 @@
 ---
 name: interrogate
-description: Has adversaries try to break a change or design, and reports only the findings a run proves, without fixing them. Not for "are we sure?" questions that a cited answer settles. Use when the user asks to challenge, stress-test, or adversarially review a change or design ("interrogate this", "tear this apart", "find blind spots", "try to break it"), and before opening a PR for a contested design.
+metadata:
+  user-invocable: true
+  agent-invocable: false
+  workflow-invocable: false
+description: Runs adversarial reviews of changes or designs and reports reproduced failures without fixing them.
 ---
 
 # Interrogate
