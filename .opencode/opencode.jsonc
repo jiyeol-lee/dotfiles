@@ -14,7 +14,10 @@
   "websearch": {
     "provider": "exa",
   },
-  "plugins": ["-opencode.provider.openai-context-caps"],
+  "plugins": [
+    "-opencode.provider.openai-context-caps",
+    "opencode-mobile-notifications"
+  ],
   "policies": [
     {
       "action": "tool.use",
