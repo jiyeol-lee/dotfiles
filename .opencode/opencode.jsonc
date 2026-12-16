@@ -210,14 +210,6 @@
   },
   "mcp": {
     "servers": {
-      "mcp__context7": {
-        "type": "remote",
-        "url": "https://mcp.context7.com/mcp",
-      },
-      "mcp__aws-knowledge": {
-        "type": "remote",
-        "url": "https://knowledge-mcp.global.api.aws",
-      },
       "mcp__browse": {
         "type": "local",
         "command": ["browse", "mcp"],
