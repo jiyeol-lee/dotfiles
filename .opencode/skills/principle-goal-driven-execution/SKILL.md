@@ -4,7 +4,7 @@ metadata:
   user-invocable: true
   agent-invocable: true
   workflow-invocable: false
-description: Defines testable success criteria, makes alternative interpretations explicit and checks progress against the goal.
+description: Define success and check progress. Use before starting multi-step work, producing multiple deliverables, resolving ambiguity or making a recommendation, feasibility assessment or risk assessment. Several lookups for one clear answer are not multiple steps.
 ---
 
 # Goal-driven execution

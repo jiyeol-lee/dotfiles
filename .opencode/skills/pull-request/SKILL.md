@@ -4,7 +4,7 @@ metadata:
   user-invocable: true
   agent-invocable: true
   workflow-invocable: true
-description: Opens or updates a draft pull request explaining the behavior change, its motivation and its verification.
+description: Open or update a draft PR for a ready change. Use at publication, including after ordinary implementation or in an authorized workflow. Not for planning alone, review comments or mentions of a future PR.
 ---
 
 # Pull request

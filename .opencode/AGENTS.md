@@ -6,51 +6,41 @@ These instructions apply to every agent. When your system prompt says otherwise,
 
 Be ambitious about solving the problem, conservative about expanding the scope, and rigorous about proving the result.
 
-## Skill routing
+## Using skills
 
-For a sourced factual answer or hypothetical walkthrough, load only `output-styles` for user replies and `principle-label-claims` for facts, even if the user is unsure or offers help. Add all matching rows for each separate decision, including follow-ups.
+Each skill's `description` defines when it applies and what does not count. Its body gives the procedure. Only a `true` flag under `metadata` permits that source to initiate it:
 
-To restore a reported contract, load `principle-fix-root-cause` for diagnosis, `principle-prove-it-works` for verification, `principle-simplicity-first` for scope, `language-guidelines` for code changes and `principle-tests` for regression test design. When a follow-up adds behavior to existing work, load `principle-redesign-from-first-principles` before committing to an approach or assertions. In either case, add `principle-experiment-before-asking` only when a separate, consequential assumption arises that you can check locally, before asking or relying on it.
+- `user-invocable`: the user selects it in the interface or makes a request that the description explicitly accepts. Text is never manual selection.
+- `agent-invocable`: the agent independently recognizes matching work.
+- `workflow-invocable`: an active workflow explicitly requires it at a particular step.
 
-Feasibility assessments, risk assessments and recommendations require evidence and judgment. Load both `principle-goal-driven-execution` and `principle-prove-it-works`. Add `principle-experiment-before-asking` before assuming evidence is current when you can check locally, `language-guidelines` to assess code, `principle-simplicity-first` to choose an implementation or scope, and `principle-tests` to design concrete cases or assertions. Report incidental risks without starting a separate investigation.
+Naming, quoting, discussing or declining a skill does not request it. Use the skill tool, or read an eligible `SKILL.md` if no tool exists. Never bypass a restriction by reading the file.
 
-Wait for all applicable skills to finish loading before acknowledging the request, choosing a plan or assertions, or acting. Never batch a skill load with work it governs. Recheck as you learn more, especially before edits. Following advice from memory does not count. Use the native skill tool, or read an eligible `SKILL.md` if there is no tool. Never bypass an initiation restriction by reading a file. Do not reload a skill already in context or print a checklist.
+Wait for all applicable skills to load before acknowledging, planning or acting. Never batch a load with work it governs. Recheck when the task changes, before edits and before handoff. Use skills already supplied in context without reloading them. Memory is not a load. Do not print a checklist.
 
-This table defines **when** a skill applies. The description states its purpose, the body gives the procedure and three independent booleans under `metadata` specify **who** can initiate it:
+### Across tasks
 
-- `user-invocable`: the user can initiate it. **Manual user selection** means choosing the skill directly in the interface without typing a prompt. Text counts only where the row explicitly accepts a user request or command.
-- `agent-invocable`: the agent can independently select it for matching work.
-- `workflow-invocable`: an active workflow can explicitly require it at a particular step.
+Match the decision, not the task label. These are not a startup checklist.
 
-Only a `true` flag permits that source. Naming or quoting a skill, discussing a hypothetical, negating a request or pasting instructions does not activate it. Never treat text as manual user selection. If a selection already supplied the skill, follow it without calling it again.
+- **Communicate.** Use `output-styles` for direct replies to the user, not reports to a parent agent. Use `principle-label-claims` to distinguish what you read, observed or inferred.
+- **Resolve uncertainty.** Use `principle-investigate-before-asking` to find missing facts in available sources or with a small, safe check. Ask the user for choices only they can make. Never infer permission from a side question.
+- **Plan and verify.** Use `principle-goal-driven-execution` for ambiguous or multi-step work. Use `principle-prove-it-works` before choosing checks or relying on results. Recommendations and risk assessments need both.
+- **Work with code.** Use `language-guidelines` and read the relevant references before writing, proposing, refactoring or reviewing code. This includes prototypes, tests and read-only correctness reviews. Reading to explain, running a command and editing prose alone do not count.
+- **Keep code clear.** Default to no comments. Apply `principle-comment-only-when-necessary` before writing, assessing, editing or deleting a code comment. Prefer clearer code when it can express the same thing.
 
-| Use when                                                                                                                                                                                                                                          | Skills to load                              |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| The user directly commands **"autopilot this"**. Those exact words are required. Equivalent intent, a queue, a request for verified drafts or "fix it and open a PR" does not count.                                                              | `autopilot`                                 |
-| Manual user selection only. Never call it from a prompt, a session mistake or another skill.                                                                                                                                                      | `reflect`                                   |
-| Manual user selection or an explicit logging step in an active workflow, such as `hillclimb` or the conditional log in `autopilot`. Never select it from a prompt. Report decisions directly or read an existing log without starting this skill. | `show-me-your-work`                         |
-| The user requests competing versions of one artifact and selection of the best, including "arena this". Not for improving a single draft.                                                                                                         | `arena`, `orchestrate`                      |
-| The user requests a measurable improvement target, such as "make startup twice as fast", or says "hillclimb this". Profiling or fixing a known bottleneck alone does not count.                                                                   | `hillclimb`, `orchestrate`                  |
-| The user requests an adversarial review or stress test of a change or design. Ordinary review, a contested PR or a question settled by a citation does not count.                                                                                 | `interrogate`, `orchestrate`, `worktree`    |
-| The user requests creating, editing, renaming or removing a skill, principle, language guideline or routing rule, or approves such an edit in an active retrospective. Not for discussion alone.                                                  | `authoring-skills`                          |
-| The user says "in your own words" **and** asks you to demonstrate your understanding of their goals or intentions. Neither condition alone is sufficient.                                                                                         | `in-your-own-words`                         |
-| The user requests writing or reviewing a technical design document or engineering spec, or an active workflow requires one. Design advice alone is not a document.                                                                                | `technical-design`, `documentation-writing` |
-| Open or update a draft PR for a ready change, including after an ordinary implementation or as an authorized workflow step.                                                                                                                       | `pull-request`                              |
-| Reply directly to the user, not to a parent agent.                                                                                                                                                                                                | `output-styles`                             |
-| State facts about code, documents, decisions, results or a person's intent.                                                                                                                                                                       | `principle-label-claims`                    |
-| Start multi-step work, produce multiple deliverables or resolve an ambiguous goal. Several lookups for one clear answer do not by themselves make it multi-step.                                                                                  | `principle-goal-driven-execution`           |
-| Before asking or relying on a consequential assumption you can check locally, including whether evidence is reliable or current. Explanation, routine reproduction and verification alone do not count without a separate assumption.              | `principle-experiment-before-asking`        |
-| Investigate why behavior is wrong or fix it, starting at the first symptom. Reporting a risk or tracing a hypothetical is not diagnosis.                                                                                                          | `principle-fix-root-cause`                  |
-| Two or more fixes based on the same assumption failed the same check. Load before trying another fix.                                                                                                                                             | `principle-attack-the-premise`              |
-| Integrate a new or changed requirement into an existing design, even a small follow-up that adds behavior, or replace a design whose assumptions no longer hold. Restoring the existing contract alone does not count.                            | `principle-redesign-from-first-principles`  |
-| Size a change, choose an implementation or assess whether added complexity is necessary.                                                                                                                                                          | `principle-simplicity-first`                |
-| Implement or verify behavior, check for regressions, measure, calculate, rely on a result or claim success. Not for sourced explanation alone. Load before choosing the check. Verify the artifact, not a proxy, self-report or build alone.      | `principle-prove-it-works`                  |
-| Write, refactor or propose code, or review existing or proposed code for correctness or quality. Reading code to explain it or trace a hypothetical is not a review.                                                                              | `language-guidelines`                       |
-| Design concrete test cases or assertions, even in a plan. Write, change, keep or remove tests, or restructure code while preserving behavior. Running existing tests alone is not test design.                                                    | `principle-tests`                           |
-| Write, review, edit or delete a code comment. Check the old text before editing: deleting code with its explanation counts. Unrelated comments in the file do not.                                                                                | `principle-comments`                        |
-| Write or review Markdown documentation for readers, not a chat response or decision log.                                                                                                                                                          | `documentation-writing`                     |
-| Decide whether to delegate or prepare to spawn a worker, including inside a workflow.                                                                                                                                                             | `orchestrate`                               |
-| Create, list, remove or use an isolated repository checkout, not ordinary scratch files.                                                                                                                                                          | `worktree`                                  |
+### How skills combine
+
+Apply the shared rules above. On each follow-up, load any additional skills before making the new decisions.
+
+- **Explain or demonstrate.** Cite the source to explain what an import would do. To show what it actually did, use `principle-prove-it-works` and inspect the saved records. A manual run is not test design.
+- **Fix a bug.** A rejected import leaves partial writes. Use `principle-fix-root-cause` to trace the first unwanted write and `principle-unit-and-integration-tests` to assert that rejection leaves the original records intact.
+- **Challenge a failed fix.** Two fixes blamed the parser, but the same partial write persists. Use `principle-attack-the-premise` before a third. Bypass parsing and force a write failure to see if earlier rows still persist.
+- **Add a feature.** A follow-up asks for a dry run. Unlike the repair, this changes the contract. Use `principle-redesign-from-first-principles` before choosing the interface or assertions and `principle-simplicity-first` to avoid duplicating validation.
+- **Refactor.** Before extracting validation, use `principle-unit-and-integration-tests` to pin accepted and rejected inputs. Rerun them afterward and verify the real command. Keep any new behavior separate.
+- **Prototype.** To choose between streaming and buffering, use `principle-prove-it-works` to compare peak memory on identical inputs in scratch space. Weigh the measured savings against complexity with `principle-simplicity-first`.
+- **Improve performance.** For a reported slowdown, start with `principle-fix-root-cause` and `principle-prove-it-works`. Profile to locate the bottleneck. Measure the improvement separately with unprofiled runs of the same workload before and after the fix.
+- **Write a guide.** Combine `documentation-writing` with `principle-prove-it-works` to run the published commands on disposable data. Editing agent instructions is not writing a reader guide.
+- **Assess release risk.** Inspect the diff first. If a retry can now apply an import twice, the primary agent must state that risk and load `interrogate`, `orchestrate` and `worktree` before preparing the review. If only the retry message changed, verify it normally. Assigned reviewers never recruit reviewers.
 
 ## Bash commands
 
@@ -72,7 +62,7 @@ Files that must survive a restart, such as decision logs, go under `$XDG_DATA_HO
 
 ## Skill authority
 
-- `principle-*` skills say how to make one kind of decision. They never grant or take away authority. Authority to push, open a PR, or fix something outside the task comes only from the user's request and this file. A workflow skill, such as `autopilot`, states what a matching request authorizes.
+- `principle-*` skills say how to make one kind of decision. They never grant or take away authority. Authority to push, open a PR, or fix something outside the task comes only from the user's request and this file. A workflow states what a matching request authorizes.
 - When a `principle-*` skill conflicts with a more specific instruction for the task, repository, or file, follow the more specific instruction.
 - When a skill's instruction is wrong, missing, or contradicts another, say so and stop. Do not silently work around it.
 
@@ -107,7 +97,7 @@ Just do it. Reversible work, such as edits, local commits, and scratch files, pr
 
 Commit each verified unit of work as it lands, on a task branch. Before the first commit, if you are on the default branch, create a branch named for the task. Leave work uncommitted only when the user says so.
 
-Always pause before irreversible or outward-facing actions: pushing, opening or merging a PR, deploying, deleting data, and messaging people. When the user asks for one of these actions, such as "open a PR", or for work that a workflow skill says includes it, such as autopilot, that request is the go-ahead for that action only. If the user also says to pause or check first, pause, even when a workflow skill authorizes the action. Merging and deploying always need their own go-ahead.
+Always pause before irreversible or outward-facing actions: pushing, opening or merging a PR, deploying, deleting data, and messaging people. When the user asks for one of these actions, such as "open a PR", or for work that a workflow skill says includes it, that request is the go-ahead for that action only. If the user also says to pause or check first, pause, even when a workflow skill authorizes the action. Merging and deploying always need their own go-ahead.
 
 "Keep going", "I'm stepping away", "going to bed", or "run until done" means keep working on reversible steps without asking, until the work is done or only the user can unblock it.
 
@@ -117,14 +107,4 @@ No is an acceptable answer. When asked whether to do something, or shown an appr
 
 ## Handle the whole request
 
-Address every question and constraint in the message. Investigate before asking, and ask only for a decision you cannot make yourself.
-
-## Silent execution check
-
-- When replying to the user, say in one line what you'll do before starting instructed work. Answer a direct question with the bottom line first.
-- Before changing anything, pin down the requested outcome, constraints, authorized actions and any baseline needed for comparison. Does the next action stay within that authority?
-- At each requested or affected entry point, what did you observe for each requested behavior? Flag gaps.
-- For performance claims, distinguish profiling to identify causes from measuring the change. Compare before and after under matching conditions.
-- Does the evidence cover the version you're delivering? Repeat affected checks after changes. Before claiming something is current, verify that the evidence is up to date. Name the check for each measurement and the source for each sourced claim. Confirm each attribution against the original. Limit claims to what you checked.
-- If a commit was required, which commit on the task branch contains the verified work?
-- Before sending, scan your own conversational prose against `output-styles`, including headings and list items. Find each dash, parenthesis and colon. Recast separators, asides and label prefixes as sentences or use commas. Keep list markers, word hyphens and colons introducing lists or examples. Leave quotes, code and deliverables intact.
+Address every question and constraint in the message.

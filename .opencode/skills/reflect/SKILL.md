@@ -5,7 +5,7 @@ metadata:
   user-invocable: true
   agent-invocable: false
   workflow-invocable: false
-description: Identifies recurring failure modes in a session and proposes durable ways to prevent them, subject to user approval.
+description: Identify recurring mistakes and propose durable improvements. Manual selection in the interface only. Never load from a typed prompt, a mistake, a retrospective question or another workflow.
 ---
 
 # Reflect
@@ -29,7 +29,7 @@ Find recurring failure modes and propose the strongest practical prevention. Man
    1. **Eliminate the mistake by design.** Give each piece of state one owner and each task one supported path. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Retire obsolete paths and dead examples that agents might copy, respecting compatibility and scope.
    2. **Enforce the invariant.** Use types that cannot represent the bad state. If incorrect code still compiles, propose a lint or CI check with an error naming the correct file, type or function. For widespread existing violations, reject only newly introduced ones.
    3. **Test observable behavior.** Show the test fails when the behavior breaks and passes when only internals change. Repair or replace misleading tests. Remove redundant tests only if meaningful coverage remains.
-   4. **Reserve prose for judgment.** Documentation and agent rules are last because skipping them causes no automatic failure. For a genuine judgment call, put timing in `AGENTS.md`, initiation in metadata, purpose in `description` and procedure in the body.
+   4. **Reserve prose for judgment.** Documentation and agent rules are last because skipping them causes no automatic failure. For a genuine judgment call, put purpose and timing in `description`, initiation in metadata and procedure in the body.
 5. **Present and wait.** Show the evidence, target, before and after, and verification for each proposed change. Do not edit without approval.
 6. **Apply only approved changes.** Use `authoring-skills` for skill, principle, language-guideline or routing edits. For code, tests or enforcement changes, follow the appropriate engineering rules. Verify the result against the original failure mode.
 

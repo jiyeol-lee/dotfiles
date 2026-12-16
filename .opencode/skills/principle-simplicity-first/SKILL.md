@@ -4,7 +4,7 @@ metadata:
   user-invocable: true
   agent-invocable: true
   workflow-invocable: false
-description: Chooses the simplest coherent solution that meets the requirements without speculative features or abstractions.
+description: Choose the simplest adequate solution. Use when sizing a change, choosing an implementation or deciding whether complexity is necessary. Not for explaining existing behavior or judging release readiness alone.
 ---
 
 # Simplicity first

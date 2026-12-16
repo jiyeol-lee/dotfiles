@@ -4,7 +4,7 @@ metadata:
   user-invocable: true
   agent-invocable: true
   workflow-invocable: false
-description: Verifies behavior and regressions against the real artifact and reports the evidence, failures and limits of verification.
+description: Check the real artifact, not just a build or self-report. Use before choosing checks, implementing or verifying behavior, checking regressions, measuring, calculating, relying on a result or claiming success. Also use for recommendations, feasibility and risk assessments. Not for sourced explanation alone.
 ---
 
 # Prove it works

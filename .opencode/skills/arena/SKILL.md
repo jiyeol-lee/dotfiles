@@ -4,7 +4,7 @@ metadata:
   user-invocable: true
   agent-invocable: false
   workflow-invocable: false
-description: Builds parallel versions of one artifact, selects the strongest base and incorporates useful ideas from the others.
+description: Build competing versions of one artifact and select the best. Use when the user asks for both, including "arena this". Not for improving one draft, a quoted request or a discussion of the process.
 ---
 
 # Arena

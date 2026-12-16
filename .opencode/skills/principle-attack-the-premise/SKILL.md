@@ -4,7 +4,7 @@ metadata:
   user-invocable: true
   agent-invocable: true
   workflow-invocable: false
-description: Identifies the assumption shared by failed fixes and tests it against an observation that could disprove it.
+description: Test the assumption behind repeated failures. Use before another fix when two or more fixes based on the same assumption failed the same check.
 ---
 
 # Attack the premise

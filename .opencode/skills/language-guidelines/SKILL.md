@@ -4,7 +4,7 @@ metadata:
   user-invocable: true
   agent-invocable: true
   workflow-invocable: true
-description: Provides coding conventions for individual languages and tools, including Go and Terraform.
+description: Apply coding conventions. Use before writing, refactoring, proposing code or assessing existing or proposed code for correctness or quality, including in recommendations. Reading code to explain it or trace a hypothetical is not a review.
 ---
 
 # Language guidelines

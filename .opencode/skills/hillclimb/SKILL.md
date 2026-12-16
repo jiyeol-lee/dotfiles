@@ -4,7 +4,7 @@ metadata:
   user-invocable: true
   agent-invocable: false
   workflow-invocable: false
-description: Improves a measured metric through repeated experiments and keeps only verified gains that preserve correctness.
+description: Improve a metric through repeated verified experiments. Use when the user sets a measurable improvement target or commands "hillclimb this". Not for profiling, comparing algorithms or fixing a known bottleneck alone.
 ---
 
 # Hillclimb

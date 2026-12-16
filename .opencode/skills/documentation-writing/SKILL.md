@@ -4,7 +4,7 @@ metadata:
   user-invocable: true
   agent-invocable: true
   workflow-invocable: true
-description: Guides Markdown documentation style, putting essential information first and secondary detail where readers can find it.
+description: Write clear Markdown for readers. Use when writing or reviewing reader-facing Markdown, including technical designs. Not for chat, decision logs or agent-facing instructions.
 ---
 
 # Markdown documentation writing style

@@ -1,6 +1,6 @@
 ---
 name: principle-fix-root-cause
-description: Traces a defect to the first incorrect decision or missing behavior and fixes the responsible path rather than masking a symptom.
+description: Trace incorrect behavior to its cause and repair the responsible path. Use from the first symptom when investigating or fixing a defect. Not for reporting incidental risk, reading to explain or tracing a hypothetical.
 metadata:
   user-invocable: true
   agent-invocable: true

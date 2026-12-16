@@ -4,7 +4,7 @@ metadata:
   user-invocable: true
   agent-invocable: false
   workflow-invocable: true
-description: Organizes technical design documents into an overview and one implementation plan per affected repository.
+description: Organize a technical design document or engineering spec. Use when the user requests writing or reviewing one or an active workflow requires it. Not for design advice alone.
 ---
 
 # Technical design document

@@ -5,7 +5,7 @@ metadata:
   user-invocable: true
   agent-invocable: false
   workflow-invocable: true
-description: Records decisions and their evidence in a TSV log and obtains an independent review from another model.
+description: Record decisions and evidence and obtain an independent log review. Use only on manual selection in the interface or an active workflow's explicit logging step, including hillclimb or conditional autopilot logging. Never from prompt text. Report decisions or read existing logs without it.
 ---
 
 # Show me your work

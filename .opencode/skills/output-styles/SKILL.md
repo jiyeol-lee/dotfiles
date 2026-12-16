@@ -4,7 +4,7 @@ metadata:
   user-invocable: true
   agent-invocable: true
   workflow-invocable: false
-description: Sets the style of conversational replies, explanations, progress updates and reports to the user.
+description: Set the style of replies, updates and reports. Use before any direct user reply, not when reporting to a parent agent.
 ---
 
 # Output styles
@@ -38,7 +38,7 @@ Your actual job: make sure **this specific person walks away holding what matter
 
 ## Writing pass
 
-1. Scan for the patterns below.
+1. Before sending, scan your own conversational prose, including headings and list items. Find each dash, parenthesis and colon. Recast separators, asides and label prefixes as sentences or use commas. Keep list markers, word hyphens and colons introducing lists or examples. Leave quotes, code and deliverables intact.
 2. Rewrite. Preserve meaning, match intended tone.
 3. Add soul (see next section).
 4. Self-audit: "What makes this obviously AI generated?" Fix remaining tells.

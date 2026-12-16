@@ -4,7 +4,7 @@ metadata:
   user-invocable: true
   agent-invocable: true
   workflow-invocable: true
-description: Manages isolated Git worktrees and copies the environment files a fresh checkout lacks.
+description: Manage isolated Git checkouts and copy environment files. Use before creating, listing, removing or using one, including during interrogate. Not for ordinary scratch files or switching branches in place.
 ---
 
 # Worktree

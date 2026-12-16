@@ -1,6 +1,6 @@
 ---
 name: principle-redesign-from-first-principles
-description: Reconsiders an existing design around the new requirement and carries the resulting contract through the affected system.
+description: Reconsider the design around a new requirement. Use before choosing an approach or assertions when integrating new or changed behavior into existing work, even a small follow-up, or replacing a design whose assumptions failed. Not for restoring the existing contract alone.
 metadata:
   user-invocable: true
   agent-invocable: true

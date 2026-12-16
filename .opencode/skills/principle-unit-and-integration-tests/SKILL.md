@@ -1,16 +1,16 @@
 ---
-name: principle-tests
+name: principle-unit-and-integration-tests
 metadata:
   user-invocable: true
   agent-invocable: true
   workflow-invocable: false
-description: Tests observable behavior and protects existing contracts without tying assertions to implementation details.
+description: Design and maintain automated unit and integration tests. Use before planning concrete cases or assertions for those tests, writing or changing them, or deciding which to keep or remove. Not for manual checks, visual testing, linting, type checking, benchmarking or running existing tests alone.
 ---
 
-# Tests
+# Unit and integration tests
 
-- Write tests for current behavior and requirements, including new or modified behavior.
-- Before moving structure, pin current behavior with a characterization test, snapshot, or comparison script that passes before and after. A search, a type check, or lint is not a pin.
+- Cover new and changed behavior. Use a unit test for a rule in isolation and an integration test for behavior that depends on components working together.
+- Before refactoring, pin the behavior with a test that passes before and after. For a bug fix, show the regression test fails on the original behavior and passes on the fix.
 - Do not write tests solely to confirm that an old implementation or feature was removed.
 - When removing a feature, test any resulting behavior that remains in the requirements.
 
