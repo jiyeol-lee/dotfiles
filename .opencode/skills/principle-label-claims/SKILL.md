@@ -3,7 +3,7 @@ name: principle-label-claims
 metadata:
   user-invocable: true
   agent-invocable: true
-  workflow-invocable: false
+  workflow-invocable: true
 description: Distinguish observations, sources, inferences and guesses. Use before stating facts about code, documents, decisions, results or someone's intent, including in a short answer or hypothetical walkthrough.
 ---
 
