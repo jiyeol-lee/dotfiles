@@ -8,6 +8,15 @@
     "leader": "ctrl+x",
     "app.exit": "ctrl+c",
     "session.list": "none",
+    "session.quick_switch.1": "none",
+    "session.quick_switch.2": "none",
+    "session.quick_switch.3": "none",
+    "session.quick_switch.4": "none",
+    "session.quick_switch.5": "none",
+    "session.quick_switch.6": "none",
+    "session.quick_switch.7": "none",
+    "session.quick_switch.8": "none",
+    "session.quick_switch.9": "none",
     "session.page.up": "ctrl+u",
     "session.page.down": "ctrl+d",
     "session.line.up": "ctrl+k",
@@ -78,8 +87,7 @@
   },
   "animations": true,
   "tabs": {
-    "layout": "vertical",
-    "indicators": "status",
+    "mode": "off",
     "scope": "global"
   },
   "prompt": {
