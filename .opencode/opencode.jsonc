@@ -15,8 +15,9 @@
     "provider": "exa",
   },
   "plugins": [
+    "-opencode.provider.claude-context-caps",
     "-opencode.provider.openai-context-caps",
-    "opencode-mobile-notifications"
+    "opencode-mobile-notifications",
   ],
   "policies": [
     {
