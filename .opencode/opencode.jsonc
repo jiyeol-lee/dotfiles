@@ -4,6 +4,7 @@
   "default_agent": "software-engineer",
   "small_model": "claude-agent/haiku",
   "update": "notify",
+  "subagent_depth": 1,
   "worktree": {
     "directory": "~/worktree",
   },
