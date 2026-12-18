@@ -140,10 +140,11 @@ test("leader then d settles the current session and selects the next one", async
   assert.equal(ui.route().sessionID, "Second");
 });
 
-test("Alt+P only lists the focused session's PRs, even when its list is empty", async (t) => {
+test("leader then p only lists the focused session's PRs, even when its list is empty", async (t) => {
   const ui = await sidebar(24);
   t.after(() => ui.renderer.destroy());
-  ui.command("alt+p")!.run();
+  assert.equal(ui.command("alt+p"), undefined);
+  ui.command("<leader>p")!.run();
   await ui.flush();
   assert.match(ui.captureCharFrame(), /Unavailable/);
   assert.doesNotMatch(ui.captureCharFrame(), /Loading…/);

@@ -204,7 +204,7 @@ export function Sessions({ ctx }: { ctx: Plugin.Context }) {
       {
         id: "left-sidebar.pulls",
         title: "Show pull requests",
-        bind: "alt+p",
+        bind: "<leader>p",
         palette: true,
         run: showPulls,
       },
