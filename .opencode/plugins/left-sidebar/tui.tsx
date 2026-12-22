@@ -4,7 +4,7 @@ import { insert, useTerminalDimensions } from "@opentui/solid";
 import { createEffect, onCleanup, onMount } from "solid-js";
 import { Sessions } from "./sessions";
 
-const sidebarWidth = 48;
+const sidebarWidth = 34;
 const minContentWidth = 44;
 
 export default Plugin.define({

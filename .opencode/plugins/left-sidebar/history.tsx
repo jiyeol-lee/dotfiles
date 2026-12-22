@@ -29,6 +29,13 @@ export function sessionHistory(ctx: Plugin.Context) {
     }),
   );
 
+  const [runStart, setRunStart] = createStore<Record<string, number>>({});
+  onCleanup(
+    ctx.data.on("session.execution.started", ({ created, data }) => {
+      setRunStart(data.sessionID, created);
+    }),
+  );
+
   async function loadInputTimes(sessions: Map<string, Session>) {
     const latest = async (sessionID: string, type: "user" | "shell") => {
       const query = { sessionID, type, order: "desc" as const, limit: 1 };
@@ -132,5 +139,13 @@ export function sessionHistory(ctx: Plugin.Context) {
       .sort((a, b) => lastInput(b.id) - lastInput(a.id) || b.time.created - a.time.created)
       .map((info) => info.id);
   });
-  return { ids, get };
+  const inactiveSince = (id: string) => {
+    const time = get(id)?.time;
+    return Math.max(lastInput(id), time?.idle ?? 0, time?.created ?? 0);
+  };
+  const runningSince = (id: string) => {
+    const started = runStart[id] ?? 0;
+    return started > (get(id)?.time.idle ?? 0) ? started : inactiveSince(id);
+  };
+  return { ids, get, inactiveSince, runningSince };
 }

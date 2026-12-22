@@ -217,6 +217,7 @@ export function Sessions({ ctx }: { ctx: Plugin.Context }) {
       current={current}
       normal={normal}
       snoozed={snoozed}
+      wakeAt={(id) => prefs[id]?.snoozeUntil}
       pulls={pulls.list}
     />
   );

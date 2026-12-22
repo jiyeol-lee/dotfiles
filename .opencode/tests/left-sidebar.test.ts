@@ -4,10 +4,12 @@ import {
   checkStatus,
   createdPull,
   customTime,
+  duration,
   isCreate,
   morning,
   pullChange,
   reviewStatus,
+  truncateEnd,
   wakeExpired,
 } from "../plugins/left-sidebar/rules.ts";
 
@@ -62,6 +64,38 @@ test("custom snooze requires a real, future local minute", () => {
   for (const value of ["today", "2026-01-10 12:00", "2026-02-30 09:00", "2026-02-01 24:00"]) {
     assert.equal(customTime(value, now), undefined);
   }
+});
+
+test("a duration reads as whole minutes, then hours, then days", () => {
+  const minute = 60_000;
+  const hour = 60 * minute;
+  const day = 24 * hour;
+  assert.equal(duration(0, minute - 1), "now");
+  assert.equal(duration(0, minute), "1m");
+  assert.equal(duration(0, hour - 1), "59m");
+  assert.equal(duration(0, hour), "1h");
+  assert.equal(duration(0, day - 1), "23h");
+  assert.equal(duration(0, day), "1d");
+  assert.equal(duration(0, 40 * day), "40d");
+  assert.equal(duration(minute, 0), "now");
+});
+
+test("a duration counted to the second shows seconds only for its first minute", () => {
+  const minute = 60_000;
+  assert.equal(duration(0, 999, "second"), "0s");
+  assert.equal(duration(0, 42_500, "second"), "42s");
+  assert.equal(duration(0, minute - 1, "second"), "59s");
+  assert.equal(duration(0, minute, "second"), "1m");
+  assert.equal(duration(minute, 0, "second"), "0s");
+});
+
+test("text too wide for its space ends with an ellipsis instead of losing its middle", () => {
+  const title = "this is test title and this title is very long";
+  assert.equal(truncateEnd(title, 46), title);
+  assert.equal(truncateEnd(title, 34), "this is test title and this title…");
+  assert.equal(truncateEnd(title, 24), "this is test title and…");
+  assert.equal(truncateEnd("한글 제목 테스트", 16), "한글 제목 테스트");
+  assert.equal(truncateEnd("한글 제목 테스트", 8), "한글 제…");
 });
 
 test("waking one session preserves linked PRs, later snoozes and settled sessions", () => {

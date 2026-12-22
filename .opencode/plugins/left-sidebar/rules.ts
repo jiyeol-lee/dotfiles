@@ -35,6 +35,30 @@ export function wakeExpired(entries: Record<string, Preference>, now: number) {
   }
 }
 
+export function duration(from: number, to: number, precision: "minute" | "second" = "minute") {
+  const span = Math.max(0, to - from);
+  const minutes = Math.floor(span / 60_000);
+  if (minutes < 1) return precision === "second" ? `${Math.floor(span / 1000)}s` : "now";
+  if (minutes < 60) return `${minutes}m`;
+  const hours = Math.floor(minutes / 60);
+  return hours < 24 ? `${hours}h` : `${Math.floor(hours / 24)}d`;
+}
+
+const graphemes = new Intl.Segmenter();
+const ellipsis = "…";
+
+export function truncateEnd(text: string, width: number) {
+  if (Bun.stringWidth(text) <= width) return text;
+  let kept = "";
+  let room = width - Bun.stringWidth(ellipsis);
+  for (const { segment } of graphemes.segment(text)) {
+    room -= Bun.stringWidth(segment);
+    if (room < 0) break;
+    kept += segment;
+  }
+  return kept.trimEnd() + ellipsis;
+}
+
 export function isCreate(command: unknown) {
   return (
     typeof command === "string" &&

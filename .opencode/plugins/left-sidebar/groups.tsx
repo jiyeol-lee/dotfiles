@@ -1,10 +1,16 @@
 import type { Plugin } from "@opencode/plugin/tui";
-import { CliRenderEvents, TextAttributes, type ScrollBoxRenderable } from "@opentui/core";
+import {
+  CliRenderEvents,
+  TextAttributes,
+  type BoxRenderable,
+  type ScrollBoxRenderable,
+} from "@opentui/core";
 import { useTerminalDimensions } from "@opentui/solid";
 import { For, Show, createEffect, createMemo, createSignal, onCleanup } from "solid-js";
 import type { sessionHistory } from "./history";
 import type { Pull } from "./monitor";
 import { PullCounts } from "./pulls";
+import { duration, truncateEnd } from "./rules";
 
 type Props = {
   ctx: Plugin.Context;
@@ -12,23 +18,32 @@ type Props = {
   current: () => string | undefined;
   normal: () => string[];
   snoozed: () => string[];
+  wakeAt: (id: string) => number | undefined;
   pulls: (id: string) => Pull[];
 };
 
-const rowHeight = 4;
+const rowHeight = 5;
+const numberLine = 1;
+const titleLine = 2;
+const clockInterval = 1_000;
 const digits = "1234567890";
-const frames = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏";
+const runIcon = "\u{f070e}";
+const clockIcon = "\u{f0150}";
 
-function visibleTitles(ids: string[], offset: number, height: number) {
-  const firstTitle = (line: number) => Math.ceil((line - 1) / rowHeight);
-  return ids.slice(firstTitle(offset), firstTitle(offset + height));
+function visibleSessions(ids: string[], offset: number, height: number) {
+  const first = Math.ceil((offset - numberLine) / rowHeight);
+  const end = Math.ceil((offset + height - titleLine) / rowHeight);
+  return ids.slice(first, end);
 }
 
-function Spinner() {
-  const [frame, setFrame] = createSignal(0);
-  const timer = setInterval(() => setFrame((index) => (index + 1) % frames.length), 80);
-  onCleanup(() => clearInterval(timer));
-  return <span>{frames[frame()]}</span>;
+function measured() {
+  let box!: BoxRenderable;
+  const [width, setWidth] = createSignal(0);
+  return {
+    width,
+    ref: (element: BoxRenderable) => (box = element),
+    onSizeChange: () => setWidth(box.width),
+  };
 }
 
 export function Groups(props: Props) {
@@ -48,10 +63,13 @@ export function Groups(props: Props) {
   });
   const numbered = createMemo(() =>
     [
-      ...visibleTitles(props.normal(), topOffset(), heights().top),
-      ...visibleTitles(props.snoozed(), bottomOffset(), heights().bottom),
+      ...visibleSessions(props.normal(), topOffset(), heights().top),
+      ...visibleSessions(props.snoozed(), bottomOffset(), heights().bottom),
     ].slice(0, digits.length),
   );
+  const [now, setNow] = createSignal(Date.now());
+  const clock = setInterval(() => setNow(Date.now()), clockInterval);
+  onCleanup(() => clearInterval(clock));
   const select = (sessionID: string) => ctx.ui.router.navigate({ type: "session", sessionID });
   ctx.keymap.layer(() => ({
     mode: "global",
@@ -61,7 +79,7 @@ export function Groups(props: Props) {
     })),
   }));
 
-  function Row({ id, snoozed }: { id: string; snoozed: boolean }) {
+  function Row({ id }: { id: string }) {
     const info = () => history.get(id);
     const active = () => current() === id;
     const indicator = createMemo(() => {
@@ -69,14 +87,16 @@ export function Groups(props: Props) {
       const family = session.family(id);
       const members = family.includes(id) ? family : [id, ...family];
       const accent = ctx.theme.hue.accent[200];
-      if (members.some((id) => session.permission.list(id)?.length)) return { label: "!", color: accent };
-      if (members.some((id) => session.form.list(id)?.length)) return { label: "?", color: accent };
+      if (members.some((id) => session.permission.list(id)?.length))
+        return { label: "!", color: accent, engaged: true };
+      if (members.some((id) => session.form.list(id)?.length))
+        return { label: "?", color: accent, engaged: true };
       const busy = members.some(
         (id) =>
           session.status(id) === "running" ||
           session.pending.list(id).some((item) => item.type !== "synthetic"),
       );
-      if (busy) return { spinning: true, color: ctx.theme.hue.interactive[200] };
+      if (busy) return { label: "", color: accent, engaged: true };
       const root = info();
       const time = root?.time;
       if (time?.idle !== undefined && (time.viewed === undefined || time.idle > time.viewed))
@@ -84,13 +104,34 @@ export function Groups(props: Props) {
           label: "•",
           color: root?.outcome === "failed" ? ctx.theme.text.feedback.error.base : accent,
         };
-      return { label: snoozed ? "☾" : "", color: accent };
+      return { label: "", color: accent };
+    });
+    const timer = createMemo(() => {
+      const { text } = ctx.theme;
+      if (indicator().engaged) {
+        const running = duration(history.runningSince(id), now(), "second");
+        return { label: `${runIcon} ${running}`, color: text.feedback.success.base };
+      }
+      const wakeAt = props.wakeAt(id);
+      if (wakeAt !== undefined)
+        return { label: `${clockIcon} ${duration(now(), wakeAt)}`, color: text.feedback.info.base };
+      return { label: duration(history.inactiveSince(id), now()), color: text.muted };
     });
     const background = () => {
       const { raised } = ctx.theme.background;
       if (active()) return raised.high;
       return hovered() === id ? raised.max : raised.base;
     };
+    const model = createMemo(() => {
+      const used = info()?.model;
+      if (!used) return "";
+      const known = ctx.data.location.model
+        .list()
+        ?.find((item) => item.providerID === used.providerID && item.id === used.id);
+      return known?.name ?? used.id;
+    });
+    const modelBox = measured();
+    const titleBox = measured();
     return (
       <box
         id={id}
@@ -102,31 +143,45 @@ export function Groups(props: Props) {
         onMouseOut={() => hover(undefined)}
         onMouseUp={() => select(id)}
       >
-        <box flexDirection="row" flexGrow={1} backgroundColor={background()}>
-          <text width={3} flexShrink={0} fg={ctx.theme.text.muted}>
-            {` ${digits[numbered().indexOf(id)] ?? ""}`}
-          </text>
-          <text width={2} flexShrink={0} fg={indicator().color}>
-            <Show when={indicator().spinning} fallback={indicator().label}>
-              <Spinner />
+        <box flexGrow={1} paddingX={1} backgroundColor={background()}>
+          <box height={1} flexDirection="row">
+            <text width={2} flexShrink={0} fg={ctx.theme.text.muted}>
+              {digits[numbered().indexOf(id)] ?? ""}
+            </text>
+            <box
+              ref={modelBox.ref}
+              flexGrow={1}
+              flexBasis={0}
+              minWidth={0}
+              onSizeChange={modelBox.onSizeChange}
+            >
+              <text wrapMode="none" fg={ctx.theme.text.muted}>
+                {truncateEnd(model(), modelBox.width())}
+              </text>
+            </box>
+            <Show when={indicator().label}>
+              <text flexShrink={0} marginLeft={1} fg={indicator().color}>
+                {indicator().label}
+              </text>
             </Show>
-          </text>
-          <box flexGrow={1} minWidth={0} paddingRight={1}>
+            <text flexShrink={0} marginLeft={1} fg={timer().color}>
+              {timer().label}
+            </text>
+          </box>
+          <box ref={titleBox.ref} height={1} onSizeChange={titleBox.onSizeChange}>
             <text
-              height={1}
               wrapMode="none"
-              truncate
               fg={ctx.theme.text.base}
               attributes={active() ? TextAttributes.BOLD : 0}
             >
-              {info()?.title || "New session"}
+              {truncateEnd(info()?.title || "New session", titleBox.width())}
             </text>
-            <box height={1} flexDirection="row" gap={1}>
-              <text flexGrow={1} minWidth={0} wrapMode="none" truncate fg={ctx.theme.text.muted}>
-                {info()?.location.directory.split("/").pop()}
-              </text>
-              <PullCounts pulls={props.pulls(id)} />
-            </box>
+          </box>
+          <box height={1} flexDirection="row" gap={1}>
+            <text flexGrow={1} minWidth={0} wrapMode="none" truncate fg={ctx.theme.text.muted}>
+              {info()?.location.directory.split("/").pop()}
+            </text>
+            <PullCounts pulls={props.pulls(id)} />
           </box>
         </box>
       </box>
@@ -162,7 +217,7 @@ export function Groups(props: Props) {
           stickyScroll={bottom}
           stickyStart="bottom"
         >
-          <For each={ids()}>{(id) => <Row id={id} snoozed={bottom} />}</For>
+          <For each={ids()}>{(id) => <Row id={id} />}</For>
         </scrollbox>
       </Show>
     );
