@@ -83,7 +83,7 @@
     "markdown": "rendered",
     "grouping": "auto",
     "permissions": "prompt",
-    "verbosity": "medium"
+    "verbosity": "low"
   },
   "animations": true,
   "tabs": {
