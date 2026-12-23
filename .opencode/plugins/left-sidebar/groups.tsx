@@ -28,6 +28,7 @@ const titleLine = 2;
 const clockInterval = 1_000;
 const digits = "1234567890";
 const runIcon = "\u{f070e}";
+const shellIcon = "\uf489";
 const clockIcon = "\u{f0150}";
 
 function visibleSessions(ids: string[], offset: number, height: number) {
@@ -82,16 +83,38 @@ export function Groups(props: Props) {
   function Row({ id }: { id: string }) {
     const info = () => history.get(id);
     const active = () => current() === id;
+    const { session, shell } = ctx.data;
+    const members = createMemo(() => [...new Set([id, ...session.family(id)])]);
+    const directories = createMemo(() => {
+      const paths = new Set<string>();
+      for (const member of members()) {
+        const directory = history.get(member)?.location.directory;
+        if (directory) paths.add(directory);
+      }
+      return paths;
+    });
+    createEffect(() => {
+      for (const directory of directories()) {
+        void shell.sync({ directory }).catch((error) => console.warn("Could not load shells", directory, error));
+      }
+    });
+    const shellSince = createMemo(() => {
+      let oldest = Infinity;
+      for (const directory of directories()) {
+        for (const item of shell.list({ directory })) {
+          if (item.status === "running" && members().includes(item.metadata.sessionID))
+            oldest = Math.min(oldest, item.time.started);
+        }
+      }
+      return Number.isFinite(oldest) ? oldest : undefined;
+    });
     const indicator = createMemo(() => {
-      const session = ctx.data.session;
-      const family = session.family(id);
-      const members = family.includes(id) ? family : [id, ...family];
       const accent = ctx.theme.hue.accent[200];
-      if (members.some((id) => session.permission.list(id)?.length))
+      if (members().some((id) => session.permission.list(id)?.length))
         return { label: "!", color: accent, engaged: true };
-      if (members.some((id) => session.form.list(id)?.length))
+      if (members().some((id) => session.form.list(id)?.length))
         return { label: "?", color: accent, engaged: true };
-      const busy = members.some(
+      const busy = members().some(
         (id) =>
           session.status(id) === "running" ||
           session.pending.list(id).some((item) => item.type !== "synthetic"),
@@ -112,6 +135,9 @@ export function Groups(props: Props) {
         const running = duration(history.runningSince(id), now(), "second");
         return { label: `${runIcon} ${running}`, color: text.feedback.success.base };
       }
+      const started = shellSince();
+      if (started !== undefined)
+        return { label: `${shellIcon} ${duration(started, now(), "second")}`, color: text.feedback.success.base };
       const wakeAt = props.wakeAt(id);
       if (wakeAt !== undefined)
         return { label: `${clockIcon} ${duration(now(), wakeAt)}`, color: text.feedback.info.base };

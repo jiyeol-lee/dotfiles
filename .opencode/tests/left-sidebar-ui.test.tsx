@@ -33,13 +33,17 @@ const knownModels = [
   { id: "gpt-6.3-astra-fast", modelID: "gpt-6.3-astra", providerID: "openai", name: "GPT-6.3 Astra Fast" },
 ];
 
+type Shell = { metadata: { sessionID?: string }; status: string; time: { started: number } };
+
 async function sidebar(
   height: number,
   titles = ["First", "Second", "Third", "Later"],
   alreadyRunning: string[] = [],
+  existingShells: Shell[] = [],
 ) {
   const started = Date.now();
   const [running, setRunning] = createSignal(alreadyRunning);
+  const [shells, setShells] = createSignal<Shell[]>([]);
   const handlers: Record<string, (event: unknown) => void> = {};
   const startRun = (sessionID: string, created: number) => {
     setRunning((ids) => [...ids, sessionID]);
@@ -69,11 +73,17 @@ async function sidebar(
   };
   const ctx = {
     data: {
+      shell: {
+        list: ({ directory }: { directory: string }) => (directory === "/project" ? shells() : []),
+        sync: async ({ directory }: { directory: string }) => {
+          if (directory === "/project") setShells(existingShells);
+        },
+      },
       session: {
         list: () => items,
         get: (id: string) => items.find((item) => item.id === id),
         root: (id: string) => id,
-        family: () => [],
+        family: (id: string) => (id === "Parent" ? ["Child"] : []),
         status: (id: string) => (running().includes(id) ? "running" : "idle"),
         form: empty,
         permission: { ...empty, list: (id: string) => (id === "Asking" ? [{}] : []) },
@@ -120,7 +130,7 @@ async function sidebar(
     { width: 48, height },
   );
   await screen.flush();
-  return { ...screen, command, route, sessions, startRun };
+  return { ...screen, command, route, sessions, startRun, setShells, setRunning };
 }
 
 test("session borders sit outside the highlight with no extra blank line between cards", async (t) => {
@@ -187,6 +197,51 @@ test("a running session shows a runner with the time since the run began", async
   const frame = ui.captureCharFrame();
   assert.match(frame, /│ 1 +\u{f070e} 2m │ *\n│ Waiting/u);
   assert.match(frame, /│ 2 +3h │ *\n│ Idle/);
+});
+
+test("an idle session shows its oldest running shell, including shells started before opening the sidebar", async (t) => {
+  t.mock.timers.enable({ apis: ["setInterval", "Date"], now: Date.now() });
+  t.after(() => t.mock.timers.reset());
+  const shell = (age: number): Shell => ({
+    metadata: { sessionID: "First" },
+    status: "running",
+    time: { started: Date.now() - age },
+  });
+  const older = shell(44 * minute);
+  const newer = shell(38_000);
+  const ui = await sidebar(24, ["First", "Second"], [], [newer, older]);
+  t.after(() => ui.renderer.destroy());
+  const frame = ui.captureCharFrame();
+  assert.match(frame, /│ 1 +\uf489 44m │ *\n│ First/);
+  assert.match(frame, /│ 2 +3h │ *\n│ Second/);
+  const timer = ui.captureSpans().lines[1].spans.find((span) => span.text.includes("\uf489 44m"));
+  assert.ok(timer?.fg.equals(parseColor(theme.text.feedback.success.base)));
+  ui.setShells([{ ...older, status: "exited" }, newer]);
+  t.mock.timers.tick(1000);
+  await ui.flush();
+  assert.match(ui.captureCharFrame(), /│ 1 +\uf489 39s │/);
+  ui.setShells([]);
+  await ui.flush();
+  assert.match(ui.captureCharFrame(), /│ 1 +5m │/);
+});
+
+test("shell timers yield to the runner and restore idle and snooze timers on exit", async (t) => {
+  t.mock.timers.enable({ apis: ["setInterval", "Date"], now: Date.now() });
+  t.after(() => t.mock.timers.reset());
+  const ui = await sidebar(24, ["Parent", "Later"], ["Parent"]);
+  t.after(() => ui.renderer.destroy());
+  const shell = { status: "running", time: { started: Date.now() - 7 * minute } };
+  ui.setShells(["Child", "Later"].map((sessionID) => ({ ...shell, metadata: { sessionID } })));
+  await ui.flush();
+  assert.match(ui.captureCharFrame(), /│ 1 +\u{f070e} 5m │/u);
+  assert.match(ui.captureCharFrame(), /│ 2 +\uf489 7m │/);
+  ui.setRunning([]);
+  await ui.flush();
+  assert.match(ui.captureCharFrame(), /│ 1 +\uf489 7m │/);
+  ui.setShells([]);
+  await ui.flush();
+  assert.match(ui.captureCharFrame(), /│ 1 +5m │/);
+  assert.match(ui.captureCharFrame(), /│ 2 +\u{f0150} 2h │/u);
 });
 
 test("the timer is green while running, blue while snoozed and muted when idle", async (t) => {
