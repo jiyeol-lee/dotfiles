@@ -145,6 +145,11 @@
     },
     {
       "action": "skill",
+      "resource": "infrastructure-blog",
+      "effect": "allow",
+    },
+    {
+      "action": "skill",
       "resource": "in-your-own-words",
       "effect": "allow",
     },
