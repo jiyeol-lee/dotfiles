@@ -203,6 +203,11 @@
       "resource": "output-styles",
       "effect": "allow",
     },
+    {
+      "action": "skill",
+      "resource": "codebase-walkthrough",
+      "effect": "allow",
+    },
   ],
   "instructions": ["AGENTS.md"],
   "references": {
