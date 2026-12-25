@@ -34,7 +34,7 @@ ts	phase	decision	why	evidence	result
 2026-11-18T09:02:00Z	frame	counted the callers first: 40 files, 6 packages	wanted the size before a long run	scripts/count-callers.sh	found 2 blockers
 2026-11-18T09:40:00Z	harness	recorded every endpoint response before any change	to compare old against new	baseline/responses.json	saved 120 responses
 2026-11-18T11:15:00Z	orders	moved orders to the new parser	smallest unit that lands alone	commit 7c21e0a	responses identical, tests pass
-2026-11-18T12:30:00Z	orders	threw out a delegate's work because its test never ran	checked the test output instead of its summary	worktree reset	reverted, brief tightened
+2026-11-18T12:30:00Z	orders	threw out a delegate's work because its test never ran	checked the test output instead of its summary	orders/test-output.log	reverted, brief tightened
 ```
 
 In a measured loop, such as a `hillclimb` run, each attempt is a row: the attempt id as the phase, the hypothesis and change as the decision, the metric before and after with its delta and the commit as the evidence, and kept or reverted with the test result as the result.

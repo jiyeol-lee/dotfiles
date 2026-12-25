@@ -14,7 +14,7 @@ You own the skill's voice and its place among the others. Keep only prose that c
 ## Steps
 
 1. **Pick the kind.** Identify the work the skill owns and the point at which it applies.
-   - Tool skill: one step done well, such as `arena` or `worktree`.
+   - Tool skill: one step done well, such as `arena`.
    - Workflow skill: a multi-step job with its own authority or exit condition, such as `autopilot` or `hillclimb`. It triggers on the request that grants that authority or names that exit condition. State exactly what the request authorizes.
    - Principle: one rule for one kind of decision, named `principle-<name>`. It triggers on the moment that decision comes up. It never grants or takes away authority.
    - Language guideline: conventions for one language or tool, in `skills/language-guidelines/references/<language>.md`. Add to the existing reference for that language, or create one and list it in the `language-guidelines` skill. Give each rule a "Do it like this" and a "Not like this" code example, and keep it generic, not tied to one project.

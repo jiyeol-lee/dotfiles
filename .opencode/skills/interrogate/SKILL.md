@@ -16,15 +16,15 @@ Before framing the review, load `principle-prove-it-works` and `principle-label-
 ## Steps
 
 1. **Frame.** Review exactly the supplied scope. If none is given, use the diff from the merge base with the base branch through `HEAD`, plus pending changes. Respect limits on delegation and edits. The review scope limits what you judge, not where you look for evidence. Use authorized read-only sources to establish the intended behavior. Cite the source and state what would violate it. If the evidence leaves a product choice open, test what happens without assuming which outcome is right. Before initiating a review yourself, state the reachable sequence the change affects and what could go wrong.
-2. **Isolate.** Give each adversary a separate detached checkout named `interrogate-<slug>-<n>` at the reviewed revision. Only when pending changes are in scope, apply the nonempty `git diff HEAD --binary` patch and copy relevant untracked files. Never run repros in the user's checkout.
+2. **Isolate.** Create a separate detached worktree for each adversary at the reviewed revision. Include pending edits and relevant untracked files only when they are in scope. Never run repros in the user's checkout.
 3. **Delegate** in one message. Give each adversary its focus, path, scope, intent, sources and this brief:
 
-   > Break this change. Write and run repros only inside your assigned checkout. Check the stated intent against its sources. Follow any relevant evidence beyond the brief using authorized read-only access. Try to disprove each suspected failure before reporting it. Reproduce the impact where you claim it occurs. For a design or plan, run a prototype or probe the current tree.
+   > Break this change. Write and run repros only inside your assigned worktree. Check the stated intent against its sources. Follow any relevant evidence beyond the brief using authorized read-only access. Try to disprove each suspected failure before reporting it. Reproduce the impact where you claim it occurs. For a design or plan, run a prototype or probe the current tree.
    >
    > Title each failure. Return the directory, inputs, commands, actual output and source for the expected result even when nothing fails. Label each claim measured, sourced, inferred or guess. For unresolved concerns, give the evidence and the missing check or product decision. Leave out speculation, style, naming, structure and risks that need a future change to matter.
 
-4. **Prove.** Inspect the cited sources and rerun each reported failure yourself in the same checkout. Pursue unresolved concerns while a safe check can settle them. Keep only reproduced violations of the stated intent, limited to the impact you demonstrated. Group failures by cause without dropping the proof for each affected surface. Separate unrelated pre-existing issues. Missing evidence or an incomplete review is not a clean result.
-5. **Clean up.** Save enough to repeat each repro after cleanup, including any temporary script or fixture it needs. Remove the review's detached checkouts, including when blocked. Discard only the review's temporary changes.
+4. **Prove.** Inspect the cited sources and rerun each reported failure yourself in the same worktree. Pursue unresolved concerns while a safe check can settle them. Keep only reproduced violations of the stated intent, limited to the impact you demonstrated. Group failures by cause without dropping the proof for each affected surface. Separate unrelated pre-existing issues. Missing evidence or an incomplete review is not a clean result.
+5. **Clean up.** Save enough to repeat each repro after cleanup, including any temporary script or fixture it needs. Remove the review's worktrees, including when blocked. Discard only the review's temporary changes.
 
 ## Output
 

@@ -40,7 +40,7 @@ Apply the shared rules above. On each follow-up, load any additional skills befo
 - **Prototype.** To choose between streaming and buffering, use `principle-prove-it-works` to compare peak memory on identical inputs in scratch space. Weigh the measured savings against complexity with `principle-simplicity-first`.
 - **Improve performance.** For a reported slowdown, start with `principle-fix-root-cause` and `principle-prove-it-works`. Profile to locate the bottleneck. Measure the improvement separately with unprofiled runs of the same workload before and after the fix.
 - **Write a guide.** Combine `documentation-writing` with `principle-prove-it-works` to run the published commands on disposable data. Editing agent instructions is not writing a reader guide.
-- **Assess release risk.** Inspect the diff first. If a retry can now apply an import twice, the primary agent must state that risk and load `interrogate`, `orchestrate` and `worktree` before preparing the review. If only the retry message changed, verify it normally. Assigned reviewers never recruit reviewers.
+- **Assess release risk.** Inspect the diff first. If a retry can now apply an import twice, the primary agent must state that risk and load `interrogate` and `orchestrate` before preparing the review. If only the retry message changed, verify it normally. Assigned reviewers never recruit reviewers.
 
 ## Bash commands
 

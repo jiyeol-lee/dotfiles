@@ -160,11 +160,6 @@
     },
     {
       "action": "skill",
-      "resource": "worktree",
-      "effect": "allow",
-    },
-    {
-      "action": "skill",
       "resource": "autopilot",
       "effect": "allow",
     },
@@ -399,11 +394,6 @@
         {
           "action": "shell",
           "resource": "gofmt *",
-          "effect": "allow",
-        },
-        {
-          "action": "shell",
-          "resource": "go run *.config/opencode/scripts/*",
           "effect": "allow",
         },
         {
@@ -769,11 +759,6 @@
         {
           "action": "shell",
           "resource": "gofmt *",
-          "effect": "allow",
-        },
-        {
-          "action": "shell",
-          "resource": "go run *.config/opencode/scripts/*",
           "effect": "allow",
         },
         {

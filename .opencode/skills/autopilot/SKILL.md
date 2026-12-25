@@ -19,12 +19,12 @@ Always pause for merging, deploying, deleting data, messaging people, and force-
 2. **Settle the unknowns.** List what is not yet known. Ask every question only the user can decide in one batch now. Settle the rest by experiment, riskiest unknown first.
 3. **Plan.** Write the goal, the success criteria, and units that each end in a check. For a queue, list each task and mark which ones build on another task's change. Split a task that mixes kinds so structure-only changes land first, in their own PR. For work that spans repositories, load the `technical-design` skill.
 4. **Open the decision log** with the `show-me-your-work` skill when the user is away or the run is long.
-5. **Branch.** Each task gets its own branch off the default branch. A task that builds on another branches off that task's branch. Independent tasks can run in parallel, one delegated owner each in its own worktree from command #1 of the `worktree` skill. A dependent task uses command #2 with `--base <parent-branch>`.
+5. **Branch.** Give each task its own branch. Start independent tasks from the default branch and dependent tasks from their parent's branch. Independent tasks can run in parallel, each with its own delegated owner and worktree.
 6. **Build** each unit, and commit it before starting the next.
 7. **Open each draft PR** with the `pull-request` skill. A dependent PR names its parent's branch as its base.
 8. **Verify each draft PR.** Run `interrogate` separately for each PR. Supply its base and head SHAs, intended behavior and acceptance checks. Scope the review to `base...head`, excluding local edits. Record `ISSUES` for reproduced violations, `BLOCKED` for incomplete verification and `PASS` only when the checks demonstrate the intended behavior with no verified violations. CI alone is not a verdict.
 9. **Fix and recheck.** For `ISSUES`, fix the reproduced violations after `interrogate` returns, test and push the fix, then run `interrogate` again on the new head. When a lower PR changes, rebase the PRs above it in order and push with `git push --force-with-lease`. Recheck each affected PR against its new base and head, even if the patch is unchanged. Report blockers instead of claiming verification.
-10. **Stop at verified draft PRs.** Do not merge. After the handoff, push nothing without the user's go.
+10. **Stop at verified draft PRs.** Remove temporary worktrees once their changes are safely on the PR branches. Do not merge. After the handoff, push nothing without the user's go.
 
 ## Reply
 
