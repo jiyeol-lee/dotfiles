@@ -11,7 +11,7 @@ description: Run an independent adversarial review without fixing findings. Prim
 
 Adversaries try to break a change or a design. A finding survives only when a run proves it. Report the findings. Do not fix them.
 
-Before framing the review, load `principle-prove-it-works` and `principle-label-claims`. Apply both to the adversaries' checks and your own verdict.
+Apply the engineering philosophy's verification and evidence standards when framing the review, checking the adversaries' findings and delivering your verdict.
 
 ## Steps
 
