@@ -17,7 +17,15 @@ kwriteconfig6 --file "$SRC" \
 kwriteconfig6 --file "$SRC" \
   --group Containments --group "$C" --group Applets --group "$A" \
   --group Configuration --group Appearance \
-  --key showDate "false"
+  --key customDateFormat "ddd MMM dd"
+kwriteconfig6 --file "$SRC" \
+  --group Containments --group "$C" --group Applets --group "$A" \
+  --group Configuration --group Appearance \
+  --key dateDisplayFormat "BesideTime"
+kwriteconfig6 --file "$SRC" \
+  --group Containments --group "$C" --group Applets --group "$A" \
+  --group Configuration --group Appearance \
+  --key dateFormat "custom"
 kwriteconfig6 --file "$SRC" \
   --group Containments --group "$C" --group Applets --group "$A" \
   --group Configuration --group Appearance \
