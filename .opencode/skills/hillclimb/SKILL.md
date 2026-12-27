@@ -17,7 +17,7 @@ You own the metric and the experiment's integrity. Supervise and review, and del
 2. **Build the harness, prove it, freeze it.** Confirm it separates the target case from easier cases, and make it print its error count and a count of the work done. Once frozen, one repeatable command emits the metric as a median of several runs. Record the baseline and a run of the regression tests before any change.
 3. **Open the decision log** with the `show-me-your-work` skill, one row per attempt in its measured-loop format. Read the log before each attempt.
 4. **Ground each hypothesis** in a specific mechanism, such as "defer X off the startup path because it blocks the first request", not "try caching something". For a performance metric, profile the baseline before choosing hypotheses.
-5. **Loop, one hypothesis per attempt.** Use `orchestrate` to delegate independent hypotheses in parallel, each in its own worktree starting from the same verified revision. Select the best correct result on the frozen metric. For each attempt:
+5. **Loop, one hypothesis per attempt.** Delegate independent hypotheses in parallel, each in its own worktree starting from the same verified revision. Select the best correct result on the frozen metric. For each attempt:
    1. **Make the change.** Delegate it with a tight scope, and review its diff.
    2. **Measure it** with the frozen harness, and run the regression tests.
    3. **Keep or revert.** Bring a change back to the working branch as a separate commit only if it improves the metric beyond noise with no test result worse than the baseline. Discard rejected and inconclusive attempts. Remove each attempt's worktree when done.

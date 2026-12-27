@@ -145,17 +145,12 @@
     },
     {
       "action": "skill",
-      "resource": "orchestrate",
-      "effect": "allow",
-    },
-    {
-      "action": "skill",
       "resource": "arena",
       "effect": "allow",
     },
     {
       "action": "skill",
-      "resource": "interrogate",
+      "resource": "review",
       "effect": "allow",
     },
     {
