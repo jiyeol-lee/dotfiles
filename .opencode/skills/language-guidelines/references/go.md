@@ -57,3 +57,50 @@ Not like this:
 ```go
 _, err := db.ExecContext(ctx, "INSERT INTO chat_messages (id,conversation_id,role,content,created_at) VALUES (?,?,'assistant',?,?)", messageID, conversationID, content, createdAt)
 ```
+
+3. Always use multiline function bodies, including for short helpers, methods, and anonymous functions.
+
+Do it like this:
+
+```go
+func isEven(n int) bool {
+	return n%2 == 0
+}
+
+var isOdd = func(n int) bool {
+	return n%2 != 0
+}
+```
+
+Not like this:
+
+```go
+func isEven(n int) bool { return n%2 == 0 }
+
+var isOdd = func(n int) bool { return n%2 != 0 }
+```
+
+4. Always put a blank line between consecutive function or method declarations, regardless of their length, purpose, or relationship.
+
+Do it like this:
+
+```go
+func (c *Counter) Increment() {
+	c.value++
+}
+
+func (c *Counter) Reset() {
+	c.value = 0
+}
+```
+
+Not like this:
+
+```go
+func (c *Counter) Increment() {
+	c.value++
+}
+func (c *Counter) Reset() {
+	c.value = 0
+}
+```
