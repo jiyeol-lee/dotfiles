@@ -69,6 +69,9 @@ function installMacOSPackages() {
   # Install go
   brew install go
 
+  # Install golangci-lint
+  brew install golangci-lint
+
   # Install lua tools
   brew install stylua
 
@@ -95,6 +98,8 @@ function installLinuxPackages() {
   sudo dnf install keepassxc -y
 
   sudo dnf install golang -y
+
+  sudo dnf install golangci-lint -y
 
   sudo dnf install opentofu -y
 
