@@ -2,15 +2,14 @@
   "$schema": "https://opencode.ai/config.json",
   "username": "Jiyeol Lee",
   "default_agent": "software-engineer",
-  "small_model": "claude-agent/haiku",
   "update": "notify",
-  "subagent_depth": 1,
   "worktree": {
     "directory": "~/worktree",
   },
   "formatter": true,
   "experimental": {
     "todo": true,
+    "subagent_depth": 1,
   },
   "websearch": {
     "provider": "exa",
@@ -217,6 +216,9 @@
     },
   },
   "agents": {
+    "title": {
+      "model": "claude-agent/haiku",
+    },
     "plan": {
       "disabled": true,
     },
@@ -487,6 +489,16 @@
           "effect": "allow",
         },
         {
+          "action": "opencode_api",
+          "resource": "*",
+          "effect": "ask",
+        },
+        {
+          "action": "opencode_api",
+          "resource": "GET *",
+          "effect": "allow",
+        },
+        {
           "action": "websearch",
           "resource": "*",
           "effect": "allow",
@@ -576,6 +588,11 @@
         },
         {
           "action": "webfetch",
+          "resource": "*",
+          "effect": "deny",
+        },
+        {
+          "action": "execute",
           "resource": "*",
           "effect": "deny",
         },
@@ -844,6 +861,16 @@
         {
           "action": "webfetch",
           "resource": "*",
+          "effect": "allow",
+        },
+        {
+          "action": "opencode_api",
+          "resource": "*",
+          "effect": "ask",
+        },
+        {
+          "action": "opencode_api",
+          "resource": "GET *",
           "effect": "allow",
         },
         {
